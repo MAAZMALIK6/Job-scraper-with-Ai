@@ -1,0 +1,4 @@
+playwright>=1.40.0
+cloakbrowser>=0.3.27
+pyyaml>=6.0
+groq>=0.4.0

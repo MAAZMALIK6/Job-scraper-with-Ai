@@ -1,0 +1,111 @@
+# Copy this file to config.yaml and fill in your values.
+# Windows PowerShell quick start:
+#   Copy-Item config.example.yaml config.yaml
+#   $env:GROQ_API_KEY = "your_groq_api_key"
+#   $env:RAPIDAPI_KEY = "your_rapidapi_key"
+
+keywords:
+  core:
+    - "Microsoft Dynamics 365"
+    - "Dynamics 365"
+    - "Power Platform"
+  roles:
+    - "Developer"
+    - "Solution Architect"
+  modules:
+    - "Customer Engagement"
+    - "Finance and Operations"
+
+servicenow_keywords:
+  core:
+    - "ServiceNow"
+    - "Now Platform"
+  roles:
+    - "Developer"
+    - "Platform Architect"
+  modules:
+    - "ITSM"
+    - "ITOM"
+
+servicenow_priority_queries:
+  - "ServiceNow Developer remote"
+  - "ServiceNow Platform Architect remote"
+
+max_queries: 12
+
+priority_queries:
+  - "Dynamics 365"
+  - "Power Platform"
+
+filters:
+  min_annual_salary: 90000
+  min_hourly_rate: 40
+  exclude_clearance: true
+  exclude_internships: true
+  exclude_government: true
+  accepted_job_types:
+    - "full-time"
+    - "part-time"
+    - "contract"
+    - "permanent"
+
+locations:
+  - "Remote"
+
+chrome_profile_dir: "~/.job_scraper_profile"
+
+min_delay_seconds: 2
+max_delay_seconds: 4
+max_retries: 3
+max_portal_empty_tries: 3
+
+llm:
+  enabled: true
+  provider: "groq"
+  # Prefer env var GROQ_API_KEY. You can also set this directly.
+  api_key: ""
+  model: "llama-3.3-70b-versatile"
+  batch_size: 5
+
+output_file: "outputs/servicenow_remote_us_jobs.csv"
+max_results_per_portal: 150
+max_pages: 8
+max_days_old: 3
+
+jsearch:
+  # Prefer env var RAPIDAPI_KEY. You can also set this directly.
+  api_key: ""
+  max_queries: 12
+  num_pages: 5
+  max_results: 150
+  date_posted: "3days"
+  target_sites:
+    - "indeed"
+    - "ziprecruiter"
+    - "monster"
+    - "dice"
+    - "jooble"
+    - "teal"
+  excluded_publishers:
+    - "jobleads"
+    - "himalayas"
+    - "hirebase"
+    - "bebee"
+    - "remote rocketship"
+    - "linkedin"
+    - "upwork"
+
+dice:
+  max_results: 80
+
+simplyhired:
+  max_results: 60
+
+portals:
+  jsearch: true
+  dice: true
+  simplyhired: true
+  jooble: false
+  indeed: false
+  ziprecruiter: false
+  monster: false

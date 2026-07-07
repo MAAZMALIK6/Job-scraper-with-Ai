@@ -1,0 +1,20 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Local config with secrets
+config.yaml
+
+# Runtime output
+outputs/
+*.log
+scraper_log.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
